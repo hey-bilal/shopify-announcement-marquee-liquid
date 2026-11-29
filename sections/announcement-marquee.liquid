@@ -1,0 +1,43 @@
+{%- comment -%}
+  Zero-JS CSS-Only Scrolling Announcement Marquee Bar
+  Author: Muhammad Bilal Shakeel (Goofy Developer) — https://buildwithgoofy.com
+{%- endcomment -%}
+
+<div class="bwg-marquee" style="--bg:{{ section.settings.bg }};--fg:{{ section.settings.fg }};--speed:{{ section.settings.speed }}s;">
+  <div class="bwg-marquee__track" aria-label="Store announcements">
+    {%- for loop_i in (1..2) -%}
+      <div class="bwg-marquee__group" {% if loop_i == 2 %}aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <span class="bwg-marquee__item">{{ block.settings.text }}</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+  .bwg-marquee { background: var(--bg); color: var(--fg); overflow: hidden; white-space: nowrap; font-size: 12.5px; font-weight: 600; padding: 8px 0; }
+  .bwg-marquee__track { display: inline-flex; width: max-content; animation: bwg-scroll var(--speed) linear infinite; }
+  .bwg-marquee:hover .bwg-marquee__track { animation-play-state: paused; }
+  .bwg-marquee__group { display: inline-flex; gap: 36px; padding-right: 36px; }
+  @keyframes bwg-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Marquee",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Background", "default": "#8B1E3F" },
+    { "type": "color", "id": "fg", "label": "Text Color", "default": "#FFFFFF" },
+    { "type": "range", "id": "speed", "min": 10, "max": 60, "step": 2, "unit": "s", "label": "Scroll Duration", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Announcement",
+      "settings": [{ "type": "text", "id": "text", "label": "Message", "default": "Free Shipping on All Orders" }]
+    }
+  ],
+  "presets": [{ "name": "Announcement Marquee" }]
+}
+{% endschema %}
